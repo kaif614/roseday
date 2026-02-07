@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🌹 Rose Day Surprise 🌹</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    overflow-x:hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg,#ff416c,#ff4b2b);
+    color:white;
+    text-align:center;
+}
+
+/* PASSWORD SCREEN */
+#lock{
+    margin-top:150px;
+}
+input{
+    padding:12px;
+    font-size:16px;
+    border-radius:6px;
+    border:none;
+}
+button{
+    padding:12px 22px;
+    font-size:16px;
+    border:none;
+    border-radius:6px;
+    background:white;
+    color:#ff416c;
+    cursor:pointer;
+}
+
+/* MAIN CONTENT */
+#content{
+    display:none;
+    padding:20px;
+}
+
+h1{
+    animation: glow 2s infinite alternate;
+}
+@keyframes glow{
+    from{ text-shadow:0 0 10px pink; }
+    to{ text-shadow:0 0 25px white; }
+}
+
+img{
+    width:85%;
+    max-width:380px;
+    margin:20px 0;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+/* HEARTS */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation: fly 6s linear infinite;
+}
+@keyframes fly{
+    0%{ transform:translateY(0); opacity:1;}
+    100%{ transform:translateY(-110vh); opacity:0;}
+}
+
+/* ROSES */
+.rose{
+    position:fixed;
+    top:-30px;
+    font-size:24px;
+    animation: fall 8s linear infinite;
+}
+@keyframes fall{
+    0%{ transform:translateY(0); opacity:1;}
+    100%{ transform:translateY(110vh); opacity:0;}
+}
+
+/* TEXT */
+#msgText, #surprise{
+    max-width:700px;
+    margin:20px auto;
+    font-size:18px;
+    line-height:1.7;
+}
+
+#surprise{
+    display:none;
+    padding:20px;
+    border-radius:15px;
+    background: rgba(255,255,255,0.15);
+}
+</style>
+</head>
+
+<body>
+
+<div id="lock">
+    <h2>🔒 Enter Password</h2>
+    <input type="password" id="pass" placeholder="Password">
+    <button onclick="check()">Open</button>
+    <p id="wrong"></p>
+</div>
+
+<div id="content">
+    <h1>🌹 Happy Rose Day My Love 🌹</h1>
+
+    <p id="msgText"></p>
+
+    <audio src="music.mp3" autoplay controls loop></audio>
+
+    <img src="img1.jpeg">
+    <img src="img2.jpeg">
+    <img src="img3.jpeg">
+    <img src="img4.jpeg">
+
+    <!-- SURPRISE MESSAGE -->
+    <div id="surprise">
+        <h2>💖 One Last Surprise 💖</h2>
+        <p>
+        If you are reading this, it means you reached the end… 🌹<br><br>
+        I just want you to know that you are the most beautiful part of my life.
+        Your smile, your voice, your presence means everything to me ❤️<br><br>
+        I don’t know what the future holds, but I know one thing for sure —  
+        I want you in it, always 💕<br><br>
+        <b>I Love You Forever ♾️</b>
+        </p>
+    </div>
+
+    <h2>💝 Forever Yours 💝</h2>
+</div>
+
+<script>
+function check(){
+    if(document.getElementById("pass").value==="shaheenkaif"){
+        document.getElementById("lock").style.display="none";
+        document.getElementById("content").style.display="block";
+        typeText();
+        hearts();
+        roses();
+        showSurprise();
+    }else{
+        document.getElementById("wrong").innerHTML="Wrong password ❌";
+    }
+}
+
+/* TYPING MESSAGE */
+let text="You are the reason my days feel brighter ❤️\nEvery moment with you feels special.\nThis Rose Day is not just a day, it’s my feeling for you 🌹";
+let i=0;
+function typeText(){
+    if(i<text.length){
+        document.getElementById("msgText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeText,60);
+    }
+}
+
+/* HEARTS */
+function hearts(){
+    setInterval(()=>{
+        let h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="❤️";
+        h.style.left=Math.random()*100+"%";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    },300);
+}
+
+/* ROSES */
+function roses(){
+    setInterval(()=>{
+        let r=document.createElement("div");
+        r.className="rose";
+        r.innerHTML="🌹";
+        r.style.left=Math.random()*100+"%";
+        document.body.appendChild(r);
+        setTimeout(()=>r.remove(),8000);
+    },700);
+}
+
+/* SHOW SURPRISE */
+function showSurprise(){
+    setTimeout(()=>{
+        document.getElementById("surprise").style.display="block";
+    },3000);
+}
+</script>
+
+</body>
+</html>
